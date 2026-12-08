@@ -1,0 +1,14 @@
+/*
+ * TMP1075 breakout (PCA_012) on the Arduino I2C header.
+ * Wiring: 3V3 -> J1 pin 1 (VCC), GND -> J1 pin 5 (GND),
+ *         D15/PB8 -> J1 pin 3 (SCL), D14/PB9 -> J1 pin 2 (SDA).
+ * A0..A2 are tied to GND on the board, so the address is 0x48.
+ */
+&i2c1 {
+	status = "okay";
+
+	tmp1075: tmp1075@48 {
+		compatible = "ti,tmp1075";
+		reg = <0x48>;
+	};
+};

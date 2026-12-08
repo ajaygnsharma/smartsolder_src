@@ -1,0 +1,31 @@
+# West manifest for the Zephyr projects in firmware/FW_020.
+#
+# Pins the Zephyr version and fetches only the ST/ARM modules we use.
+# The workspace top directory is the folder that contains smartsolder_io
+# (e.g. ~/dev/github); Zephyr and its modules are downloaded into
+# ~/dev/github/zephyr-ws/, outside this git repo.
+#
+# One-time setup on a new machine: see firmware/FW_020/README.md.
+# To upgrade Zephyr: change `revision`, commit, then run `west update`.
+
+manifest:
+  version: "1.2"
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.0
+      path: zephyr               # path-prefix below makes this zephyr-ws/zephyr
+      import:
+        path-prefix: zephyr-ws
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_stm32
+
+  self:
+    path: smartsolder_io
